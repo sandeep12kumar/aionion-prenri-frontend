@@ -1,0 +1,20 @@
+# AWS Amplify build settings for the self-nri frontend
+# (repo: aionion-prenri-frontend -- this folder is the repo root, not a monorepo).
+# Set VITE_API_BASE_URL (the self-nri API Gateway URL, ending in /api) as an
+# Amplify environment variable. Add the rewrite rule to /index.html (see README).
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - node_modules/**/*
